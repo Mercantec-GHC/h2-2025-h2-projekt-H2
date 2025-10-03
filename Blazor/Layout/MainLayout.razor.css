@@ -6,10 +6,59 @@
 
 main {
     flex: 1;
+    background-image: url('whar.jpg');
+
+}
+.navbar {
+    background: linear-gradient(180deg, #000000,#000000,#000000, #3a3a3a);
+    min-height: 4rem;
+}
+.nav-item {
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+    container-name: nav-item;
+    font-weight: regular;
+    border: 1px solid transparent; 
+    border-radius: 10px;
+    margin-right: 1rem;
+    color: rgb(255, 255, 255);
+    transition: border-color .15s ease;
 }
 
-.sidebar {
-    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+.sign-in {
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+    container-name: sign-in;
+    font-weight: regular;
+    border: 1px solid transparent; 
+    border-radius: 10px;
+    margin-right: 1rem;
+    color: rgb(255, 255, 255);
+    transition: border-color .15s ease;
+    color: rgb(255, 255, 255) !important;
+}
+.navbar
+
+
+.navbar-text{
+font-size: small;
+}
+.sign-in {
+    border: 1px solid transparent;
+    transition: border-color .15s ease;
+}
+
+
+.nav-item:hover {
+    border-color: #ffffffac;
+}
+
+.sign-in:hover,
+.sign-in:focus,
+.sign-in:focus-visible {
+    border-color: #ffffffac;
+}
+
+.ms-auto .btn-link:hover,
+.ms-auto a:hover {
 }
 
 .top-row {
@@ -21,27 +70,30 @@ main {
     align-items: center;
 }
 
-    .top-row ::deep a, .top-row ::deep .btn-link {
-        white-space: nowrap;
-        margin-left: 1.5rem;
-        text-decoration: none;
-    }
+.top-row ::deep a,
+.top-row ::deep .btn-link {
+    white-space: nowrap;
+    margin-left: 1.5rem;
+    text-decoration: none;
+}
 
-    .top-row ::deep a:hover, .top-row ::deep .btn-link:hover {
-        text-decoration: underline;
-    }
+.top-row ::deep a:hover,
+.top-row ::deep .btn-link:hover {
+    text-decoration: underline;
+}
 
-    .top-row ::deep a:first-child {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+.top-row ::deep a:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
 @media (max-width: 640.98px) {
     .top-row {
         justify-content: space-between;
     }
 
-    .top-row ::deep a, .top-row ::deep .btn-link {
+    .top-row ::deep a,
+    .top-row ::deep .btn-link {
         margin-left: 0;
     }
 }
@@ -49,13 +101,6 @@ main {
 @media (min-width: 641px) {
     .page {
         flex-direction: row;
-    }
-
-    .sidebar {
-        width: 250px;
-        height: 100vh;
-        position: sticky;
-        top: 0;
     }
 
     .top-row {
@@ -70,8 +115,27 @@ main {
         width: 0;
     }
 
-    .top-row, article {
-        padding-left: 2rem !important;
-        padding-right: 1.5rem !important;
+
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+    
+    .nav-item {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+        justify-content: center;
+    }
+    
+    .sign-in {
+        width: 100%;
+        margin-right: 0;
+        justify-content: center;
     }
 }
