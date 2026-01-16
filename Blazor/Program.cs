@@ -19,7 +19,7 @@ public class Program
         // Læs API endpoint fra miljøvariabler eller brug default
         var envApiEndpoint = Environment.GetEnvironmentVariable("API_ENDPOINT");
         Console.WriteLine($"API ENV Endpoint: {envApiEndpoint}");
-        var apiEndpoint = envApiEndpoint ?? "https://h2api.mercantec.tech/";
+        var apiEndpoint = envApiEndpoint ?? "https://suitedreams-api.mercantec.tech/";
         Console.WriteLine($"API Endpoint: {apiEndpoint}");
 
         // Registrer HttpClient til API service med konfigurerbar endpoint
@@ -29,6 +29,21 @@ public class Program
             Console.WriteLine($"APIService BaseAddress: {client.BaseAddress}");
         });
 
-        await builder.Build().RunAsync();
+        // Registrer HttpClient til AuthenticationService (shared med APIService)
+        builder.Services.AddHttpClient<AuthenticationService>(client =>
+        {
+            client.BaseAddress = new Uri(apiEndpoint);
+        });
+
+        // Registrer AuthenticationService som Scoped service
+        builder.Services.AddScoped<AuthenticationService>();
+
+        var app = builder.Build();
+
+        // Initialiser authentication state
+        var authService = app.Services.GetRequiredService<AuthenticationService>();
+        await authService.InitializeAsync();
+
+        await app.RunAsync();
     }
 }
